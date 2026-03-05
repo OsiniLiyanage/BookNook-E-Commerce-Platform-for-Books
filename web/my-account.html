@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>My Account - BookNook</title>
+
+        <link rel="stylesheet" href="./assets/css/notification.css">
+        <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+
+        <!--
+          - custom css link
+        -->
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+
+        <!--
+          - google font link
+        -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+              rel="stylesheet">
+        <!-- Bootstrap 5 CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="./assets/css/account-style.css">
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+    </head>
+    <body class="bg-light" onload="loadData(); loadProductData();" >
+
+        <!-- Back to Top Button -->
+        <a href="#top" class="back-to-top" id="backtotop"><i class="fas fa-arrow-up"></i></a>
+
+        <!-- Header Placeholder -->
+        <header>
+
+        </header>
+
+        <main class="main-wrapper py-4">
+
+
+            <!-- Dashboard Container -->
+            <div class="container" id="top">
+                <div class="dashboard-wrapper">
+
+                    <!-- Profile Header -->
+                    <div class="profile-header bg-white rounded-3 shadow-sm p-4 mb-4 text-center text-md-start d-md-flex align-items-center">
+                        <div class="profile-avatar me-4 mb-3 mb-md-0">
+                            <img src="./assets/images/icons/user.png" alt="Profile" class="rounded-circle" width="80" height="80">
+                        </div> 
+                        <div>
+                            <h4 class="mb-1" id="username">Hello, John Doe</h4>
+                            <p class="text-muted mb-0" id="since">BookNook Member Since Jan 2024</p>
+                        </div>
+                    </div>
+
+                    <!-- Top Navigation Tabs -->
+                    <ul class="nav nav-tabs mb-4 d-flex flex-wrap border-0 bg-white rounded-3 shadow-sm overflow-hidden">
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3 active" data-bs-toggle="tab" href="#account">
+                                <i class="fas fa-user me-2"></i> Account
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3" data-bs-toggle="tab" href="#add-product">
+                                <i class="fas fa-book me-2"></i> Add Book
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3" data-bs-toggle="tab" href="#product-listing">
+                                <i class="fas fa-list me-2"></i> My Books
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3" data-bs-toggle="tab" href="#orders">
+                                <i class="fas fa-shopping-cart me-2"></i> Orders
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3" data-bs-toggle="tab" href="#addresses">
+                                <i class="fas fa-map-marker-alt me-2"></i> Addresses
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link py-3 text-danger" href="#" onclick="signOut();">
+                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content bg-white rounded-3 shadow-sm p-4">
+
+                        <!-- Account Details -->
+                        <div class="tab-pane fade show active" id="account">
+                            <h5 class="mb-4">Profile & Password</h5>
+                            <form class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mobile</label>
+                                    <input type="text" class="form-control" id="mobile">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Address Line 1</label>
+                                    <input type="text" class="form-control" id="lineOne">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Address Line 2</label>
+                                    <input type="text" class="form-control" id="lineTwo">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Postal Code</label>
+                                    <input type="text" class="form-control" id="postalCode">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">City</label>
+                                    <select id="citySelect" class="form-select">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <h6>Password Settings</h6>
+                                    <hr>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" class="form-control" id="newPassword">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword">
+                                </div>
+
+                                <p class="text-danger mt-3 mb-3" id="message"></p>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary px-4" onclick="saveChanges();">Save Changes</button>
+                                </div>
+                            </form>
+
+                        </div>
+
+                        <!-- Add Product -->
+                        <div class="tab-pane fade" id="add-product">
+                            <h5 class="mb-4">Add New Book</h5>
+                            <form class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Title</label>
+                                    <input type="text" class="form-control" id="title">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Author</label>
+                                    <input type="text" class="form-control" id="author">
+                                </div> 
+                                <div class="col-12">
+                                    <label class="form-label">About Book</label>
+                                    <textarea class="form-control" rows="3" id="description"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Genre</label>
+                                    <select id="genre" class="form-select">
+                                        <option value="0">Select Genre</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Publisher</label>
+                                    <select id="publisher" class="form-select">
+                                        <option value="0">Select Publisher</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Price</label>
+                                    <input type="text" class="form-control" placeholder="0.00" id="price">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Quantity</label>
+                                    <input type="number" class="form-control" min="1" value="1" id="qty">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Total Pages</label>
+                                    <input type="text" class="form-control"  id="pages">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Language</label>
+                                    <select id="language" class="form-select">
+                                        <option value="0">Select Language</option>
+                                    </select>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Cover Image </label>
+                                    <input class="form-control" type="file" accept="image/*" id="img1">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Other Image</label>
+                                    <input class="form-control" type="file" accept="image/*" id="img2">
+                                </div>
+                                <p class="text-danger mt-3 mb-3" id="productMessage"></p>
+                                <div class="col-md-12">
+                                    <button type="button" class="btn btn-success px-4 mt-3" onclick="saveProduct();">Add Book to Listing</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Product Listing -->
+                        <div class="tab-pane fade" id="product-listing">
+                            <h5 class="mb-4">My Book Listings</h5>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Book ID</th>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Price</th>
+                                            <th>Genre</th>
+                                            <th>Language</th>
+                                            <th>Stock qty</th>                                           
+                                            <th>Added Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productTableBody">
+                                        
+                                            <!-- Rows will be populated dynamically -->
+                                        <tr>
+                                            <td colspan="10" class="text-center">Loading your books...</td>
+                                        </tr>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Orders -->
+                        <div class="tab-pane fade" id="orders">
+                            <h5 class="mb-4">Order History</h5>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Ordered Books</th>
+                                            <th>Total qty</th>
+                                            <th>Ordered Date</th>
+                                            <th>Status</th>
+                                            <th>Total</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orderTableBody">
+                                        <tr>
+                                            <td>3</td>
+                                            <td>The Great Gatsby<br>the lovely girl</td>
+                                            <td>5</td>
+                                            <td>Nov 5, 2024</td>
+                                            <td><span class="badge bg-success">Delivered</span></td>
+                                            <td>Rs 1,200.00</td>
+                                            <td><button class="btn btn-sm btn-outline-info">View</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Addresses -->
+                        <div class="tab-pane fade" id="addresses">
+                            <h5 class="mb-4">Shipping Address</h5>
+                            <div class="address-info bg-light p-3 rounded-3 mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">Current Address</h6>
+                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> Edit</button>
+                                </div>
+                                <ul class="list-unstyled mt-3 mb-0" id="addressUL">
+                                    <li><strong>Name:</strong> <span id="addName">John Doe</span></li>
+                                    <li><strong>Email:</strong> <span id="addEmail">john@example.com</span></li>
+                                    <li><strong>Phone:</strong> <span id="contact">+94 77 123 4567</span></li>
+                                    <li><strong>Address:</strong> <span id="addLine">123 Book Lane, Colombo</span></li>
+                                    <li><strong>City:</strong> <span id="addCity">Colombo</span></li>
+                                    <li><strong>Postal Code:</strong> <span id="addPostal">00100</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+
+        </footer>
+
+        <script src="./assets/js/notification.js"></script>
+            <script src="./assets/js/sign-out.js"></script>
+        <script src="./assets/js/content-loader.js"></script>
+        <script src="./assets/js/my-account.js"></script>
+
+        <!-- Bootstrap JS Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <script src="./assets/js/script.js"></script>
+        <script src="./assets/js/product-listing.js"></script>
+
+        <!-- Placeholder for your actual JS functions -->
+
+    </body>
+</html>

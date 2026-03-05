@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>My Account - BookNook</title>
+        <link rel="stylesheet" href="./assets/css/notification.css">
+        <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+        <!--
+          - custom css link
+        -->
+        <!--
+          - google font link
+        -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+              rel="stylesheet">
+        <!-- Bootstrap 5 CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+        <link rel="stylesheet" href="./assets/css/single-product.css">
+    </head>
+    <body class="bg-light" onload="loadData();">
+        <!-- Back to Top Button -->
+        <a href="#top" class="back-to-top" id="backtotop"><i class="fas fa-arrow-up"></i></a>
+        <!-- Header Placeholder -->
+        <header >
+        </header>
+        <main class="main-wrapper py-4">
+            <!-- Single Product Container -->
+            <div class="container" id="top">
+                <div class="row g-4 align-items-center">
+                    <!-- Book Images -->
+                    <!-- Book Images -->
+                    <div class="col-md-5">
+                        <div class="book-image-container bg-white rounded-3 shadow-sm p-4 text-center">
+                            <div class="image-wrapper">
+                                <!-- Main Image -->
+                                <img src="./assets/images/products/pic.jpg" 
+                                     alt="Book Cover" 
+                                     class="book-cover img-fluid" 
+                                     id="image1"
+                                     style="max-width: 100%; height: auto;">
+                                <!-- Navigation Buttons -->
+                                <button class="toggle-button prev-btn" onclick="toggleImage(-1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="toggle-button next-btn" onclick="toggleImage(1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Book Details -->
+                    <div class="col-md-7">
+
+                        <div class="book-details bg-white rounded-3 shadow-sm p-4">
+                            <h3 class="mb-3" id="bookTitle">Secrets of the Octopus</h3>
+                            <p class="text-muted mb-3" id="author">By Sy Montgomery</p>
+                            <div class="price-section mb-3">
+                                <span class="h4 text-danger" id="price">Rs. 2,999.00</span>
+
+                            </div>
+                            <!-- Additional Info Section -->
+                            <div class="additional-info mt-4">
+                                <p><strong>Genre:</strong> <span id="genre">Science & Nature</span></p>
+                                <p><strong>Number of Pages:</strong> <span id="pages">256</span></p>
+
+                                <p><strong>Publisher:</strong> <span id="publisher">Penguin Random House</span></p>
+                                <p><strong>Language:</strong> <span id="language">English</span></p>
+                            </div>
+                            <p class="text-muted">Added to BOOKNOOK On:<span id="date">2025-07-25</span></p>
+                            <!-- Form Section -->
+                            <form class="d-flex flex-column gap-3">
+                                <p>Available Qty:<span class=" text-primary" id="available-qty">1000</span></p>
+                                <div class="input-group">
+
+                                    <span class="input-group-text" >Qty</span>
+                                    <input type="number" class="form-control" min="1" value="1" id="add-to-cart-qty">
+                                </div>
+                                <button type="button" class="btn btn-primary px-4 w-100 mb-2" id="add-to-cart-main" >
+                                    Add to Cart
+                                </button>
+                                <button type="button" class="btn btn-success px-4 w-100" >
+                                    Buy Now
+                                </button>
+                            </form>
+                            <!-- Wishlist Button -->
+                            <div class="wishlist mt-3">
+                                <button class="btn btn-outline-secondary" id="add-to-wishlist-main">
+                                    <i class="far fa-heart me-2"></i> Add to Wishlist
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Description Tab -->
+                    <div class="tab-content bg-white rounded-3 shadow-sm p-4 mt-5">
+                        <div class="tab-pane fade show active">
+                            <h5 class="mb-4">Description</h5>
+                            <p id="description">
+                                "The stories and science in this book are fascinating. They show us how the octopus is like an alien intelligence with amazing abilities."
+                                — Temple Grandin, Author of EYE TO EYE THINKING
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Start Product Area  -->
+                    <!-- Similar Books Section -->
+                    <div class="product-main">
+                        <span class="title-highlighter highlighter-primary"><i></i> You May Also Like</span>
+                        <h2 class="title">Similar Books Written by Author</h2>
+                        <div class="product-grid" id="smiler-product-main">
+
+                            <!-- Template for Similar Book Card -->
+                            <div class="showcase" id="similer-product-template" >
+                                <div class="showcase-banner">
+                                    <a href="single-product.html" id="similer-product-a1">
+                                        <img id="similer-product-image1" src="./assets/images/products/jacket-3.jpg" alt="Book Cover" width="300" class="product-img default">
+                                        <img id="similer-product-image2" src="./assets/images/products/jacket-4.jpg" alt="Book Cover" width="300" class="product-img hover">
+                                    </a>
+                                    <p class="showcase-badge">15%</p>
+
+                                    <div class="showcase-actions">
+                                        <button class="btn-action" id="simler-product-add-to-wishlist">
+                                            <ion-icon name="heart-outline"></ion-icon>
+                                        </button>
+                                        <button class="btn-action">
+                                            <a href="single-product.html" id="similer-product-a2">
+                                                <ion-icon name="eye-outline"></ion-icon>
+                                            </a>
+                                        </button>
+                                        <button class="btn-action" id="simler-product-add-to-cart">
+                                            <ion-icon name="bag-add-outline"></ion-icon>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="showcase-content mt-3">
+
+                                    <a  href="#" class="showcase-category" ><h6 id="title">Title</h6></a>
+                                    <a href="#">
+                                        <h3 class="showcase-title" id="author">author</h3>
+                                    </a>
+                                    <a href="#">
+                                        <h3 class="showcase-title" id="genre">genre</h3>
+                                    </a>
+                                    <div class="price-box">
+                                        <p id="price" class="price">$48.00</p>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    </main>
+                    <footer>
+                    </footer>
+                    <script src="./assets/js/notification.js"></script>
+                    <script src="./assets/js/content-loader.js"></script>
+                    <script src="./assets/js/sign-out.js"></script>
+                    <!-- Bootstrap JS Bundle with Popper -->
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                    <!-- Bootstrap JS Bundle with Popper -->
+                    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+                    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+                    <script src="./assets/js/script.js"></script>
+                    <script src="./assets/js/single-product.js"></script>
+                    <!-- Custom JavaScript -->
+                    <script>
+                                    let currentImage = 1;
+                                    function toggleImage(direction) {
+                                        const images = [
+                                            "./book-images/1/image1.png",
+                                            "./book-images/1/image2.png"
+                                        ];
+                                        currentImage = (currentImage + direction + images.length) % images.length;
+                                        document.getElementById("image1").src = images[currentImage];
+                                    }
+
+
+
+
+                    </script>
+                    </body>
+                    </html>

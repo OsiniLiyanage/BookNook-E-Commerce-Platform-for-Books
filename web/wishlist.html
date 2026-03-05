@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>BookNook - Wishlist</title>
+        <link rel="stylesheet" href="./assets/css/notification.css">
+        <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+        <!--
+          - custom css link
+        -->
+        <!--
+          - google font link
+        -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+              rel="stylesheet">
+        <!-- Bootstrap 5 CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+              rel="stylesheet">
+
+
+
+        <style>
+            body {
+                background-color: #f8f9fa;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            .wishlist-item-card {
+                border: 1px solid #e0e0e0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                transition: all 0.3s ease;
+            }
+            .wishlist-item-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            }
+            .book-img {
+                height: 180px;
+                object-fit: cover;
+                border-radius: 12px 0 0 12px;
+            }
+            .btn-remove {
+                background: none;
+                border: none;
+                color: #dc3545;
+                cursor: pointer;
+                font-size: 1.1rem;
+            }
+            .btn-remove:hover {
+                color: #c82333;
+            }
+            .btn-move {
+                background-color: #ff6b6b;
+                color: white;
+                font-weight: 500;
+                border: none;
+                border-radius: 6px;
+                padding: 8px 12px;
+                transition: background-color 0.3s;
+            }
+            .btn-move:hover {
+                background-color: #e85a5a;
+            }
+            .wishlist-summary {
+                background-color: #fff;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                padding: 24px;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 0;
+                font-size: 1rem;
+            }
+            .summary-row.total {
+                font-weight: 700;
+                font-size: 1.1rem;
+                margin-top: 10px;
+                border-top: 1px solid #eee;
+                padding-top: 15px;
+            }
+        </style>
+    </head>
+    <body class="sticky-header" onload="loadWishlistItems();">
+
+        <a href="#top" class="back-to-top" id="backtotop"><i class="fal fa-arrow-up"></i></a>
+        <header>
+            <!-- Header Content -->
+        </header>
+
+        <main class="main-wrapper" id="top">
+            <div class="container mt-5 mb-5">
+                <h1 class="mb-4"><i class="fas fa-heart text-danger"></i> Your Wishlist</h1>
+
+                <!-- Wishlist Cards -->
+                <div id="wishlist-items">
+                    <!-- Cards will be injected here -->
+                </div>
+
+                <!-- Empty Cart -->
+                <div id="empty-cart" class="cart-empty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your WishList is empty</h3>
+                    <p>Looks like you haven't added any books yet.</p>
+                    <a href="index.html" class="btn btn-primary">Find Your Favourite Books</a>
+                </div>
+
+
+                <!-- Wishlist Summary -->
+                <div id="cart-summary" class="row mt-5 d-none">
+                    <div class="col-lg-8"></div>
+                    <div class="col-lg-4">
+                        <div class="cart-total">
+                            <h4>Order Summary</h4>
+                            <div class="summary-row">
+                                <span>Quantities</span>
+                                <span id="order-total-quantity">0</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Service Area -->
+        <div class="service-area bg-light py-5">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-truck text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Fast & Secure Delivery</h6>
+                                <p class="small text-muted mb-0">Get your books quickly and safely</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-undo text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">10-Day Returns</h6>
+                                <p class="small text-muted mb-0">No questions asked</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-shield-alt text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Secure Payments</h6>
+                                <p class="small text-muted mb-0">Encrypted & safe checkout</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-headset text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">24/7 Support</h6>
+                                <p class="small text-muted mb-0">We're here to help</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+
+        </footer>
+
+         <script src="assets/js/wishlist.js"></script> 
+        <script src="./assets/js/notification.js"></script>
+        <script src="./assets/js/content-loader.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Bootstrap JS Bundle with Popper -->
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <script src="./assets/js/script.js"></script>
+        <script src="./assets/js/sign-out.js"></script>
+        
+    </body>
+</html>

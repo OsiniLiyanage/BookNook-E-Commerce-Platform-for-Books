@@ -1,0 +1,102 @@
+/* my-account.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  position: relative;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  background-color: #4a4a9e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-decoration: none;
+  z-index: 100;
+  transition: background 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: #3a3a7d;
+}
+
+/* Profile Header */
+.profile-header {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+  border: 1px solid #e0e8f3;
+}
+
+.profile-avatar img {
+  border: 3px solid #4a4a9e;
+}
+
+/* Nav Tabs Custom Styling */
+.nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link.active {
+  background-color: #4a4a9e;
+  color: white !important;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .nav-tabs .nav-item {
+    font-size: 0.9rem;
+  }
+  .profile-header {
+    text-align: center;
+  }
+  .profile-avatar {
+    margin: 0 auto 1rem;
+  }
+}
+
+/* General Table Styling */
+.table th {
+  font-weight: 600;
+  color: #4a4a9e;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #4a4a9e;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #3a3a7d;
+}
+
+.btn-outline-primary:hover {
+  background-color: #4a4a9e;
+  color: white;
+}
+
+/* Message Text */
+#message {
+  font-size: 0.9em;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.85em;
+}

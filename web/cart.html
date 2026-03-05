@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>BookNook - Shopping Cart</title>
+        <link rel="stylesheet" href="./assets/css/notification.css">
+        <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+        <!--
+          - custom css link
+        -->
+        <!--
+          - google font link
+        -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+              rel="stylesheet">
+        <!-- Bootstrap 5 CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+
+
+        <style>
+            body {
+                background-color: #f8f9fa;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            /* Navbar */
+            .navbar {
+                background-color: #fff;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .navbar-brand {
+                font-weight: 700;
+                color: #d63384 !important;
+            }
+            /* Card Styling */
+            .cart-item-card {
+                border: 1px solid #e0e0e0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                transition: all 0.3s ease;
+            }
+            .cart-item-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            }
+            .book-img {
+                height: 180px;
+                object-fit: cover;
+                border-radius: 12px 0 0 12px;
+            }
+            .btn-remove {
+                background: none;
+                border: none;
+                color: #dc3545;
+                cursor: pointer;
+                font-size: 1.1rem;
+            }
+            .btn-remove:hover {
+                color: #c82333;
+            }
+            /* Quantity Controls */
+            .quantity-control {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .quantity-btn {
+                width: 36px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #f1f1f1;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .quantity-btn:hover {
+                background-color: #e9ecef;
+            }
+            .quantity-input {
+                width: 60px;
+                text-align: center;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                font-size: 1rem;
+                padding: 6px 0;
+            }
+            /* Empty Cart */
+            .cart-empty {
+                height: 60vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                color: #6c757d;
+            }
+            .cart-empty i {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                opacity: 0.5;
+            }
+            /* Cart Summary */
+            .cart-total {
+                background-color: #fff;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                padding: 24px;
+            }
+            .cart-total h4 {
+                font-weight: 600;
+                margin-bottom: 20px;
+                color: #333;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 0;
+                font-size: 1rem;
+            }
+            .summary-row.total {
+                font-weight: 700;
+                font-size: 1.1rem;
+                margin-top: 10px;
+                border-top: 1px solid #eee;
+                padding-top: 15px;
+            }
+            .btn-checkout {
+                background-color: #d63384;
+                color: white;
+                font-weight: 600;
+                padding: 12px 0;
+                width: 100%;
+                border: none;
+                border-radius: 8px;
+                font-size: 1.1rem;
+                margin-top: 20px;
+                transition: background-color 0.3s;
+            }
+            .btn-checkout:hover {
+                background-color: #c12a73;
+            }
+            /* Back to Top Button */
+            .back-to-top {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                z-index: 999;
+                width: 44px;
+                height: 44px;
+                background-color: #d63384;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+            .back-to-top.visible {
+                opacity: 1;
+                visibility: visible;
+            }
+            .back-to-top:hover {
+                background-color: #c12a73;
+            }
+            /* Footer */
+            footer {
+                margin-top: 80px;
+                background-color: #343a40;
+                color: #fff;
+                padding: 50px 0 20px;
+            }
+        </style>
+    </head>
+    <body class="sticky-header" onload="loadCartItems();">
+        <!--[if lte IE 9]>
+            <p class="browserupgrade">
+                You are using an <strong>outdated</strong> browser.
+                Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.
+            </p>
+        <![endif]-->
+        <!-- Back to Top -->
+        <a href="#top" class="back-to-top" id="backtotop"><i class="fal fa-arrow-up"></i></a>
+        <header>
+            <!-- Header Content -->
+        </header>
+        <main class="main-wrapper" id="top">
+            <div class="container mt-5 mb-5">
+                <h1 class="mb-4">Your Shopping Cart</h1>
+                <!-- Cart Items -->
+                <div id="cart-items">
+                    <!-- Cards will be injected here -->
+                </div>
+                <!-- Empty Cart -->
+                <div id="empty-cart" class="cart-empty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added any books yet.</p>
+                    <a href="index.html" class="btn btn-primary">Browse Books</a>
+                </div>
+                <!-- Cart Summary -->
+                <div id="cart-summary" class="row mt-5 d-none">
+                    <div class="col-lg-8"></div>
+                    <div class="col-lg-4">
+                        <div class="cart-total">
+                            <h4>Order Summary</h4>
+                            <div class="summary-row">
+                                <span>Quantities</span>
+                                <span id="order-total-quantity">0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">Rs. 0.00</span>
+                            </div>
+<!--                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="shipping">Rs. 50.00</span>
+                            </div>-->
+<!--                            <div class="summary-row">
+                                <span>Tax (8%)</span>
+                                <span id="tax">Rs. 0.00</span>
+                            </div>-->
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="order-total-amount">Rs. 0.00</span>
+                            </div>
+                            <a href="checkout.html"><button class="btn-checkout">Process to Checkout</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Service Area -->
+        <div class="service-area bg-light py-5">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-truck text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Fast & Secure Delivery</h6>
+                                <p class="small text-muted mb-0">Get your books quickly and safely</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-undo text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">10-Day Returns</h6>
+                                <p class="small text-muted mb-0">No questions asked</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-shield-alt text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Secure Payments</h6>
+                                <p class="small text-muted mb-0">Encrypted & safe checkout</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-headset text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">24/7 Support</h6>
+                                <p class="small text-muted mb-0">We're here to help</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+
+        </footer>
+
+        <!-- Font Awesome (for fal) -->
+        <script src="assets/js/cart.js"></script> 
+        <script src="./assets/js/notification.js"></script>
+        <script src="./assets/js/content-loader.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Bootstrap JS Bundle with Popper -->
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <script src="./assets/js/script.js"></script>
+        <script src="./assets/js/sign-out.js"></script>
+        <!-- Animation-Only JavaScript -->
+        
+    </body>
+</html>

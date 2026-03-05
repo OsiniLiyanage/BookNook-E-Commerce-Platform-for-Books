@@ -1,0 +1,144 @@
+/* Global Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  background-color: #4a4a9e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-decoration: none;
+  z-index: 100;
+  transition: background 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: #3a3a7d;
+}
+
+/* Book Image Container */
+.book-image-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+}
+
+.book-cover {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Toggle Buttons */
+.toggle-button {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle-button:hover {
+  background-color: #4a4a9e;
+  color: white;
+}
+
+.prev-btn {
+  left: 10px;
+  transform: translateY(-50%);
+}
+
+.next-btn {
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+/* Book Details */
+.book-details {
+  font-size: 1rem;
+}
+
+.price-section .h4 {
+  font-weight: 600;
+}
+
+.additional-info strong {
+  font-weight: 600;
+}
+
+.wishlist button {
+  font-size: 0.9rem;
+}
+
+/* Description Tab */
+.tab-content {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+  border: 1px solid #e0e8f3;
+}
+
+/* Related Books */
+.related-books {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+  border: 1px solid #e0e8f3;
+}
+
+.card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .book-image-container {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .toggle-button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .prev-btn {
+    left: 5px;
+  }
+
+  .next-btn {
+    right: 5px;
+  }
+}

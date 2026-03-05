@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BookNook - Your Online Bookshop</title>
+ <link rel="stylesheet" href="./assets/css/notification.css">
+        <!--
+          - favicon
+        -->
+        <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+
+        <!--
+          - custom css link
+        -->
+        <link rel="stylesheet" href="./assets/css/style-prefix.css">
+
+        <!--
+          - google font link
+        -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+              rel="stylesheet">
+
+    </head>
+
+    <body onload="indexOnloadFunctions();">
+
+
+        <div class="overlay" data-overlay></div>
+
+
+        <!--
+          - HEADER
+        -->
+
+        <header>
+
+        </header>
+
+
+
+
+
+
+        <!--
+          - MAIN
+        -->
+
+        <main>
+
+            <nav class="desktop-navigation-menu">
+                <div class="container">
+                    <ul class="desktop-menu-category-list">
+                        <!-- Home -->
+                        <li class="menu-category">
+                            <a href="index.html" class="menu-title">Home</a>
+                        </li>
+
+                        <!-- Blog -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Blog</a>
+                        </li>
+
+                        <!-- genres (Top-level) -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Genres</a>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item">
+                                    <a href="search.html?author=jane-doe">romance</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <!-- Authors (Top-level) -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Authors</a>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item">
+                                    <a href="search.html?author=jane-doe">Jane Doe</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <!-- Publishers -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Publishers</a>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item">
+                                    <a href="search.html?publisher=penguin-books">Penguin Books</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <!-- languages (Top-level) -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Languages</a>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item">
+                                    <a href="search.html?author=jane-doe">English</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+
+
+
+                        <!-- Hot Offers -->
+                        <li class="menu-category">
+                            <a href="#" class="menu-title">Hot Offers</a>
+                            <ul class="dropdown-list">
+                                <li class="dropdown-item">
+                                    <a href="search.html?genre=on-sale">Books on Sale</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="search.html?author=discounted">Discounted Authors</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="search.html?publisher=special-offers">Publisher Specials</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!--
+              - BANNER
+            -->
+
+            <div class="banner">
+
+                <div class="container">
+
+                    <div class="slider-container has-scrollbar">
+
+                        <div class="slider-item">
+
+                            <img src="./assets/images/index/1slide.png" alt="women's latest fashion sale" class="banner-img">
+
+                            <div class="banner-content">
+
+                                <p class="banner-subtitle">WELCOME To</p>
+
+                                <h1 class="banner-subtitle ">BOOKNOOK</h1>
+
+                                <p class="text-white ">
+                                    Get the latest books at the best prices. Enjoy a wide selection of genres and authors.
+                                </p>
+
+                                <!-- <a href="#" class="banner-btn">Shop now</a> -->
+
+                            </div>
+
+                        </div>
+
+                        <div class="slider-item">
+
+                            <img src="./assets/images/index/2slide.png" alt="modern sunglasses" class="banner-img">
+
+                            <div class="banner-content">
+
+                                <p class="banner-subtitle h6 fw-bold mb-2">WELCOME To</p>
+                                <h1 class="banner-title display-4 mb-4">BOOKNOOK</h1>
+                                <p class="banner-text lead">
+                                    Get the latest books at the best prices. Enjoy a wide selection of genres and authors.
+                                </p>
+
+                                <a href="#" class="banner-btn">Shop now</a>
+
+                            </div>
+
+                        </div>
+
+                        <div class="slider-item">
+
+                            <img src="./assets/images/index/3slide.png" alt="new fashion summer sale" class="banner-img">
+
+                            <div class="banner-content">
+
+                                <p class="banner-subtitle">Sale Offer</p>
+
+                                <h2 class="banner-title">Get books at best price</h2>
+
+                                <p class="banner-text">
+                                    starting at &dollar; <b>29</b>.99
+                                </p>
+
+                                <a href="#" class="banner-btn">Shop now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!--
+              - CATEGORY
+            -->
+
+            <div class="category">
+
+                <div class="container">
+
+                    <div class="category-item-container has-scrollbar">
+
+                        <div class="category-item">
+
+                            <div class="category-img-box">
+                                <img src="./assets/images/genres.png" alt="dress & frock" width="30">
+                            </div>
+
+                            <div class="category-content-box">
+
+                                <div class="category-content-flex">
+                                    <h3 class="category-item-title">Dress & frock</h3>
+
+
+                                </div>
+
+                                <a href="#" class="category-btn">Show all</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!--
+              - PRODUCT
+            -->
+
+            <div class="product-container">
+
+                <div class="container">
+
+
+                    <!--
+                      - SIDEBAR
+                    -->
+
+                    <div class="sidebar  has-scrollbar" data-mobile-menu>
+
+                        <div class="sidebar-category">
+
+                            <div class="sidebar-top">
+                                <h2 class="sidebar-title">Languages</h2>
+
+                                <button class="sidebar-close-btn" data-mobile-menu-close-btn>
+                                    <ion-icon name="close-outline"></ion-icon>
+                                </button>
+                            </div>
+
+                            <ul class="sidebar-menu-category-list">
+
+                                <li class="sidebar-menu-category">
+
+                                    <button class="sidebar-accordion-menu" data-accordion-btn>
+
+                                        <div class="menu-title-flex">
+                                            <img src="./assets/images/languages.png" alt="genre" width="20" height="20"
+                                                 class="menu-title-img">
+
+                                            <p class="menu-title">Thriller & Suspense</p>
+                                        </div>
+
+                                    </button>
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="product-showcase">
+
+                            <h3 class="showcase-heading">Our Authors</h3>
+
+                            <div class="showcase-wrapper">
+
+                                <div class="showcase-container">
+
+                                    <div class="showcase">
+
+                                        <a href="search.html" class="showcase-img-box">
+                                            <img src="./assets/images/icons/user.png" alt="baby fabric shoes" width="75" height="75"
+                                                 class="showcase-img">
+                                        </a>
+
+                                        <div class="showcase-content">
+
+                                            <a href="search.html">
+                                                <h4 class="showcase-title">Author name</h4>
+                                            </a>
+
+                                            <div class="showcase-rating">
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                            </div>
+
+
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="product-box">
+
+                        <!--
+                          - PRODUCT MINIMAL
+                        -->
+                        <div class="product-minimal">
+
+                            <!-- Bestsellers -->
+                            <div class="product-showcase">
+                                <h2 class="title">Bestsellers</h2>
+                                <div class="showcase-wrapper has-scrollbar">
+                                    <div class="showcase-container" id="bestsellers-container">
+                                        <!-- Books will be added here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Low Price Books -->
+                            <div class="product-showcase">
+                                <h2 class="title">Low Price Books</h2>
+                                <div class="showcase-wrapper has-scrollbar">
+                                    <div class="showcase-container" id="low-price-container">
+                                        <!-- Books will be added here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Long Reads (Most Pages) -->
+                            <div class="product-showcase">
+                                <h2 class="title">Long Reads</h2>
+                                <div class="showcase-wrapper has-scrollbar">
+                                    <div class="showcase-container" id="long-reads-container">
+                                        <!-- Books will be added here -->
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <!--
+                          - PRODUCT FEATURED
+                        <div class="product-featured">
+
+                            <h2 class="title">Deal of the day</h2>
+
+                            <div class="showcase-wrapper has-scrollbar">
+
+                                <div class="showcase-container">
+
+                                    <div class="showcase">
+
+                                        <div class="showcase-banner">
+                                            <img src="./assets/images/products/shampoo.jpg" alt="shampoo, conditioner & facewash packs" class="showcase-img">
+                                        </div>
+
+                                        <div class="showcase-content">
+
+                                            <div class="showcase-rating">
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star-outline"></ion-icon>
+                                                <ion-icon name="star-outline"></ion-icon>
+                                            </div>
+
+                                            <a href="#">
+                                                <h3 class="showcase-title">shampoo, conditioner & facewash packs</h3>
+                                            </a>
+
+                                            <p class="showcase-desc">
+                                                Lorem ipsum dolor sit amet consectetur Lorem ipsum
+                                                dolor dolor sit amet consectetur Lorem ipsum dolor
+                                            </p>
+
+                                            <div class="price-box">
+                                                <p class="price">$150.00</p>
+
+                                                <del>$200.00</del>
+                                            </div>
+
+                                            <button class="add-cart-btn">add to cart</button>
+
+                                            <div class="showcase-status">
+                                                <div class="wrapper">
+                                                    <p>
+                                                        already sold: <b>20</b>
+                                                    </p>
+
+                                                    <p>
+                                                        available: <b>40</b>
+                                                    </p>
+                                                </div>
+
+                                                <div class="showcase-status-bar"></div>
+                                            </div>
+
+                                            <div class="countdown-box">
+
+                                                <p class="countdown-desc">
+                                                    Hurry Up! Offer ends in:
+                                                </p>
+
+                                                <div class="countdown">
+
+                                                    <div class="countdown-content">
+
+                                                        <p class="display-number">360</p>
+
+                                                        <p class="display-text">Days</p>
+
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">24</p>
+                                                        <p class="display-text">Hours</p>
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">59</p>
+                                                        <p class="display-text">Min</p>
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">00</p>
+                                                        <p class="display-text">Sec</p>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="showcase-container">
+
+                                    <div class="showcase">
+
+                                        <div class="showcase-banner">
+                                            <img src="./assets/images/products/jewellery-1.jpg" alt="Rose Gold diamonds Earring" class="showcase-img">
+                                        </div>
+
+                                        <div class="showcase-content">
+
+                                            <div class="showcase-rating">
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star"></ion-icon>
+                                                <ion-icon name="star-outline"></ion-icon>
+                                                <ion-icon name="star-outline"></ion-icon>
+                                            </div>
+
+                                            <h3 class="showcase-title">
+                                                <a href="#" class="showcase-title">Rose Gold diamonds Earring</a>
+                                            </h3>
+
+                                            <p class="showcase-desc">
+                                                Lorem ipsum dolor sit amet consectetur Lorem ipsum
+                                                dolor dolor sit amet consectetur Lorem ipsum dolor
+                                            </p>
+
+                                            <div class="price-box">
+                                                <p class="price">$1990.00</p>
+                                                <del>$2000.00</del>
+                                            </div>
+
+                                            <button class="add-cart-btn">add to cart</button>
+
+                                            <div class="showcase-status">
+                                                <div class="wrapper">
+                                                    <p> already sold: <b>15</b> </p>
+
+                                                    <p> available: <b>40</b> </p>
+                                                </div>
+
+                                                <div class="showcase-status-bar"></div>
+                                            </div>
+
+                                            <div class="countdown-box">
+
+                                                <p class="countdown-desc">Hurry Up! Offer ends in:</p>
+
+                                                <div class="countdown">
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">360</p>
+                                                        <p class="display-text">Days</p>
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">24</p>
+                                                        <p class="display-text">Hours</p>
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">59</p>
+                                                        <p class="display-text">Min</p>
+                                                    </div>
+
+                                                    <div class="countdown-content">
+                                                        <p class="display-number">00</p>
+                                                        <p class="display-text">Sec</p>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        -->
+
+
+
+                        <!--
+                          - PRODUCT GRID
+                        -->
+
+                        <div class="product-main">
+
+                            <h2 class="title">New Books</h2>
+
+                            <div class="product-grid" id="new-books-container">
+                                <div class="showcase" id="bookcard" >
+                                    <div class="showcase-banner">
+                                        <a href="single-product.html" id="similer-product-a1">
+                                            <img id="similer-product-image1" src="./book-images/1/image1.png" alt="Book Cover" width="300" class="product-img default">
+                                            <img id="similer-product-image2" src="./book-images/1/image2.png" alt="Book Cover" width="300" class="product-img hover">
+                                        </a>
+                                        <p class="showcase-badge">15%</p>
+
+                                        <div class="showcase-actions">
+                                            <button class="btn-action" id="simler-product-add-to-wishlist>
+                                                    <ion-icon name="heart-outline"></ion-icon>
+                                            </button>
+                                            <button class="btn-action">
+                                                <a href="single-product.html" id="similer-product-a2">
+                                                    <ion-icon name="eye-outline"></ion-icon>
+                                                </a>
+                                            </button>
+                                            <button class="btn-action" id="simler-product-add-to-cart">
+                                                <ion-icon name="bag-add-outline"></ion-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="showcase-content mt-3">
+
+                                        <a  href="single-product.html" class="showcase-category" ><h6 id="title">Title</h6></a>
+                                        <a href="single-product.html">
+                                            <h3 class="showcase-title" id="author">author</h3>
+                                        </a>
+                                        <a href="single-product.html">
+                                            <h3 class="showcase-title" id="genre">genre</h3>
+                                        </a>
+                                        <div class="price-box">
+                                            <p id="price" class="price">$48.00</p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!--
+              - TESTIMONIALS, CTA & SERVICE
+            -->
+
+            <div>
+
+                <div class="container">
+
+                    <div class="testimonials-box">
+
+                        <!--
+                          - TESTIMONIALS
+                        -->
+
+                        <div class="testimonial">
+
+                            <h2 class="title">testimonial</h2>
+
+                            <div class="testimonial-card">
+
+                                <img src="./assets/images/testimonial-1.jpg" alt="alan doe" class="testimonial-banner" width="80" height="80">
+
+                                <p class="testimonial-name">Osini Liyanage</p>
+
+                                <p class="testimonial-title">CEO & Founder Invision</p>
+
+                                <img src="./assets/images/icons/quotes.svg" alt="quotation" class="quotation-img" width="26">
+
+                                <p class="testimonial-desc">
+                                    At BookNook, we believe every book has the power to change a life — even if it’s just one page at a time.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!--
+                          - CTA
+                        -->
+
+                        <div class="cta-container">
+
+                            <img src="./assets/images/index/books.png" alt="summer collection" class="cta-banner">
+
+                            <a href="#" class="cta-content">
+
+                                <p class="discount">25% Discount</p>
+
+                                <h2 class="cta-title">Summer collection</h2>
+
+                                <p class="cta-text">Starting @ $10</p>
+
+                                <button class="cta-btn">Shop now</button>
+
+                            </a>
+
+                        </div>
+
+
+
+                        <!--
+                          - SERVICE
+                        -->
+
+                        <div class="service">
+
+                            <h2 class="title">Our Services</h2>
+
+                            <div class="service-container">
+
+                                <a href="#" class="service-item">
+
+                                    <div class="service-icon">
+                                        <ion-icon name="boat-outline"></ion-icon>
+                                    </div>
+
+                                    <div class="service-content">
+
+                                        <h3 class="service-title">Worldwide Delivery</h3>
+                                        <p class="service-desc">For Order Over $100</p>
+
+                                    </div>
+
+                                </a>
+
+                                <a href="#" class="service-item">
+
+                                    <div class="service-icon">
+                                        <ion-icon name="rocket-outline"></ion-icon>
+                                    </div>
+
+                                    <div class="service-content">
+
+                                        <h3 class="service-title">Next Day delivery</h3>
+                                        <p class="service-desc">UK Orders Only</p>
+
+                                    </div>
+
+                                </a>
+
+                                <a href="#" class="service-item">
+
+                                    <div class="service-icon">
+                                        <ion-icon name="call-outline"></ion-icon>
+                                    </div>
+
+                                    <div class="service-content">
+
+                                        <h3 class="service-title">Best Online Support</h3>
+                                        <p class="service-desc">Hours: 8AM - 11PM</p>
+
+                                    </div>
+
+                                </a>
+
+                                <a href="#" class="service-item">
+
+                                    <div class="service-icon">
+                                        <ion-icon name="arrow-undo-outline"></ion-icon>
+                                    </div>
+
+                                    <div class="service-content">
+
+                                        <h3 class="service-title">Return Policy</h3>
+                                        <p class="service-desc">Easy & Free Return</p>
+
+                                    </div>
+
+                                </a>
+
+                                <a href="#" class="service-item">
+
+                                    <div class="service-icon">
+                                        <ion-icon name="ticket-outline"></ion-icon>
+                                    </div>
+
+                                    <div class="service-content">
+
+                                        <h3 class="service-title">30% money back</h3>
+                                        <p class="service-desc">For Order Over $100</p>
+
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!--
+              - BLOG
+            -->
+
+            <div class="blog">
+    <div class="container">
+        <div class="blog-container has-scrollbar">
+
+            <!-- Blog 1: Reading Habits -->
+            <div class="blog-card">
+                <a href="#">
+                    <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" 
+                         alt="The Joy of Reading: Why Books Still Matter in the Digital Age" 
+                         width="300" class="blog-banner">
+                </a>
+                <div class="blog-content">
+                    <a href="#" class="blog-category">Reading Habits</a>
+                    <a href="#">
+                        <h3 class="blog-title">The Joy of Reading: Why Books Still Matter in the Digital Age</h3>
+                    </a>
+                    <p class="blog-meta">
+                        By <cite>Dr. Ayesha Perera</cite> / <time datetime="2025-04-01">Apr 01, 2025</time>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Blog 2: Genre Spotlight -->
+            <div class="blog-card">
+                <a href="#">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" 
+                         alt="Why Fantasy Books Captivate Millions Around the World" 
+                         class="blog-banner" width="300">
+                </a>
+                <div class="blog-content">
+                    <a href="#" class="blog-category">Fantasy</a>
+                    <h3>
+                        <a href="#" class="blog-title">Why Fantasy Books Captivate Millions Around the World</a>
+                    </h3>
+                    <p class="blog-meta">
+                        By <cite>Prof. Nimal Gunasekara</cite> / <time datetime="2025-03-22">Mar 22, 2025</time>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Blog 3: Author Focus -->
+            <div class="blog-card">
+                <a href="#">
+                    <img src="./assets/images/blog.png" 
+                         alt="Rediscovering Her: The Timeless Power of Female Authors in Literature" 
+                         class="blog-banner" width="300">
+                </a>
+                <div class="blog-content">
+                    <a href="#" class="blog-category">Authors</a>
+                    <h3>
+                        <a href="#" class="blog-title">Rediscovering Her: The Timeless Power of Female Authors in Literature</a>
+                    </h3>
+                    <p class="blog-meta">
+                        By <cite>Samanthi Wickramasinghe</cite> / <time datetime="2025-03-10">Mar 10, 2025</time>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Blog 4: Local Books -->
+            <div class="blog-card">
+                <a href="#">
+                    <img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" 
+                         alt="Sri Lankan Writers You Should Be Reading Right Now" 
+                         class="blog-banner" width="300">
+                </a>
+                <div class="blog-content">
+                    <a href="#" class="blog-category">Local Authors</a>
+                    <h3>
+                        <a href="#" class="blog-title">Sri Lankan Writers You Should Be Reading Right Now</a>
+                    </h3>
+                    <p class="blog-meta">
+                        By <cite>Chaminda Rathnayake</cite> / <time datetime="2025-02-28">Feb 28, 2025</time>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+        </main>
+
+
+
+
+
+        <!--
+          - FOOTER
+        -->
+
+        <footer>
+
+
+
+        </footer>
+
+
+
+
+
+
+        <!--
+          - custom js link
+        -->
+        <script src="./assets/js/script.js"></script>
+        <script src="./assets/js/notification.js"></script>
+        <script src="./assets/js/index.js"></script>
+
+        <script src="./assets/js/sign-out.js"></script>
+        <!--
+          - ionicon link
+        -->
+        <script src="./assets/js/content-loader-index.js"></script>
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    </body>
+
+</html>
